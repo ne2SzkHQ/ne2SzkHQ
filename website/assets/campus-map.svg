@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="100%" height="100%" fill="#f4f6f8"/>
+  <g transform="translate(40,40)">
+    <rect x="0" y="0" width="320" height="220" rx="8" fill="#fff" stroke="#cbd5e1" />
+    <text x="12" y="28" font-size="18" fill="#0b1220">Main campus complex</text>
+
+    <rect x="360" y="0" width="320" height="220" rx="8" fill="#fff" stroke="#cbd5e1" />
+    <text x="372" y="28" font-size="18" fill="#0b1220">Workshops & Labs</text>
+
+    <circle cx="120" cy="130" r="8" fill="#114b5f" />
+    <text x="140" y="136" font-size="12" fill="#0b1220">Administration & Admissions</text>
+
+    <rect x="100" y="170" width="140" height="90" rx="6" fill="#e8fbf8" stroke="#2a9d8f" />
+    <text x="110" y="200" font-size="12" fill="#0b1220">Student Services</text>
+
+    <text x="12" y="260" font-size="14" fill="#6b7280">This is a simple campus map placeholder — replace with real map or an embedded Google Map iframe in production.</text>
+  </g>
+</svg>

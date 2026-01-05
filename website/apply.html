@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Apply — Sigalagala NPU</title>
+    <meta name="description" content="Student application form — apply to our diploma, certificate or short courses.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/styles.css">
+    <style>
+      .form-card{background:white;padding:20px;border-radius:8px;box-shadow:0 8px 26px rgba(10,10,10,.06);max-width:840px;margin:18px auto}
+      .form-row{display:flex;gap:12px;flex-wrap:wrap}
+      .form-group{flex:1;min-width:220px}
+      label{display:block;font-weight:600;margin-bottom:6px}
+      input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e5e7eb}
+      .help{font-size:13px;color:var(--muted);margin-top:6px}
+      .actions{margin-top:12px}
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <div class="header-brand"><img src="assets/official/Sigalagala_Poly_Logo_350px100.png" alt="logo" class="logo"><h1>Evans Odhiambo Omondi</h1></div>
+        <nav class="main-nav" id="main-nav">
+          <a href="index.html">Home</a>
+          <a href="admissions.html">Admissions</a>
+          <a href="programs.html">Programs</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1>Application Form</h1>
+      <p class="muted">Apply to Sigalagala NPU. Fill all required fields and submit your application. This demo form needs a form backend (Formspree / Netlify / a server) — see instructions below.</p>
+
+      <div class="form-card">
+        <form id="applyForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First name *</label>
+              <input id="firstName" name="firstName" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last name *</label>
+              <input id="lastName" name="lastName" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="program">Program applying for *</label>
+              <select id="program" name="program" required>
+                <option value="">Choose a program</option>
+                <option>Civil Engineering (Diploma)</option>
+                <option>Electrical Engineering (Diploma)</option>
+                <option>Mechanical Engineering (Diploma)</option>
+                <option>Information & Communication Technology (Diploma)</option>
+                <option>Business Management (Diploma)</option>
+                <option>Applied Sciences (Diploma)</option>
+                <option>Short course</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="education">Highest education</label>
+              <input id="education" name="education" placeholder="e.g. KCSE mean grade, certificate details" />
+            </div>
+          </div>
+
+          <div>
+            <label for="statement">Personal statement (optional)</label>
+            <textarea id="statement" name="statement" rows="6" placeholder="Tell us why you're applying"></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn" type="submit">Submit application</button>
+            <span class="help" id="formStatus" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div style="margin-top:18px">
+          <p class="help">This page demonstrates a client-side form. To actually receive submissions, set up a form backend service such as <strong>Formspree</strong>, <strong>Netlify Forms</strong>, or a small server endpoint. See the website README for integration steps. While configured you can replace the demo fetch endpoint below with your Formspree endpoint.</p>
+        </div>
+      </div>
+
+      <section style="margin-top:18px">
+        <h2>How submissions work</h2>
+        <ol>
+          <li>By default the demo uses the browser to validate client fields only.</li>
+          <li>Replace the sample endpoint in the fetch call below with a real URL (Formspree shows something like <code>https://formspree.io/f/your-id</code>).</li>
+          <li>Alternatively configure Netlify Forms by adding a <code>data-netlify="true"</code> attribute to the form and enabling deploy on Netlify.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer container"><small>© Sigalagala National Polytechnic University — Website owned by Evans Odhiambo Omondi</small></footer>
+
+    <script>
+      // Simple demo submit handler — replace the URL with your Formspree/Netlify endpoint
+      const form = document.getElementById('applyForm');
+      const status = document.getElementById('formStatus');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        status.textContent = 'Submitting application…';
+
+        const data = new FormData(form);
+
+        try {
+          // <--- REPLACE THIS URL with your Formspree endpoint before using in production
+          const resp = await fetch('https://formspree.io/f/YOUR-FORMSPREE-ID', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: data
+          });
+
+          if (resp.ok) {
+            status.textContent = 'Thanks — your application was sent.';
+            form.reset();
+          } else {
+            const err = await resp.json().catch(()=>null);
+            status.textContent = 'Failed to send application. Please email admissions@sigalagala.ac.ke with your details.';
+            console.error('Form submit error', err || resp.statusText);
+          }
+        } catch(err) {
+          console.error(err);
+          status.textContent = 'Network error while submitting the form — please try again or email admissions@sigalagala.ac.ke.';
+        }
+      });
+    </script>
+  <script src="assets/script.js"></script>
+</body>
+</html>
